@@ -100,4 +100,4 @@ def do_dijkstra(G, start, total_nodes):
     testing1 = networkx_reference==distances
     testing2 = ((nx.single_source_dijkstra(G, source=start, target=end, weight="weight"))[1]) == path_reconstruction(start, end)
 
-    return distances, path_reconstruction(start, end),
+    return distances, path_reconstruction(start, end)
