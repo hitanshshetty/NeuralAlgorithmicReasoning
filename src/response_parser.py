@@ -1,7 +1,12 @@
-
+import re
 import json
 
 def format_output(response):
+    response = response.strip()
+
+    response = re.sub(r"^```json\s*", "", response)
+    response = re.sub(r"^```\s*", "", response)
+    response = re.sub(r"\s*```$", "", response)
     data = json.loads(response)
 
     required_keys = {"visitation_order", "distances", "final_path"}
