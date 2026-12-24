@@ -46,5 +46,5 @@ def io(prompt):
       outputs[0][model_inputs.input_ids.shape[1]:],
       skip_special_tokens=True
   )
-  print(response)
-  return response
+
+return response
