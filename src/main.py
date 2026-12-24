@@ -42,7 +42,7 @@ for i in range(100):
 
     G, start, nodes = graph_generator.generate(connectivity, density)
 
-    prompt = prompt_builder.prompt_to_zero_shot(G, start)
+    prompt = prompt_builder.prompt_to_few_shot(G, start)
     response = dijkstra_model_interface.io(prompt)
 
     valid_json = 0
