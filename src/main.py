@@ -22,22 +22,15 @@ with open("results.csv", "w", newline="") as file:
         "overall_accuracy"
     ])
 
-for i in range(100):
+for i in range(50):
     connectivity = True
-    density = 'low'
+    density = 'medium'
 
 
-    if i<75:
+    if i<40:
         connectivity = True
     else:
         connectivity = False
-
-    if i%3==0:
-        density = 'low'
-    if i%3==1:
-        density = 'medium'
-    if i%3==2:
-        density = 'high'
 
 
     G, start, nodes = graph_generator.generate(connectivity, density)
