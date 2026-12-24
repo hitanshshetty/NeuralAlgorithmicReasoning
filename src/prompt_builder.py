@@ -15,7 +15,7 @@ def prompt_to_zero_shot(G, start):
 
     prompt = f"Your job is to execute Dijkstra's algorithm.\n"
     prompt+=f"Return: \n1. Shortest distance of each node from starting node (write the string \"inf\" if node is unreachable from starting node) \n"
-    prompt+=f"2. Return the path of shortest distance from starting node to the last visited node that is reachable. If multiple unvisited nodes have the same tentative distance, visit the node with the lexicographically smaller label first. \n"
+    prompt+=f"2. Return the path of shortest distance from starting node to the last visited node that is reachable. When two or more unvisited nodes have equal tentative distances, visit the lexicographically smallest node first. Apply this rule consistently throughout the algorithm. \n"
     prompt += """
     Return your answer in valid JSON with exactly these keys:
 
@@ -37,6 +37,7 @@ def prompt_to_zero_shot(G, start):
     - Initialize the starting node's distance to 0 and all other nodes' distances to infinity.
     - A node must only appear in visitation_order if it is reachable from the starting node.
     - Never visit a node whose tentative distance is infinity.
+    - Only update a neighbour's tentative distance if the newly calculated distance is strictly smaller than its current tentative distance.
     """
 
     prompt += f"\nYou are given an undirected non-negative weighted graph: \n{edge_in_text(G)} \nStart: {start}"
@@ -49,7 +50,7 @@ def prompt_to_few_shot(G, start):
 
     prompt = f"Your job is to execute Dijkstra's algorithm.\n"
     prompt+=f"Return: \n1. Shortest distance of each node from starting node (write the string \"inf\" if node is unreachable from starting node) \n"
-    prompt+=f"2. Return the path of shortest distance from starting node to the last visited node that is reachable. If multiple unvisited nodes have the same tentative distance, visit the node with the lexicographically smaller label first. \n"
+    prompt+=f"2. Return the path of shortest distance from starting node to the last visited node that is reachable. When two or more unvisited nodes have equal tentative distances, visit the lexicographically smallest node first. Apply this rule consistently throughout the algorithm. \n"
     prompt += """
     Return your answer in valid JSON with exactly these keys:
 
@@ -71,6 +72,7 @@ def prompt_to_few_shot(G, start):
     - Initialize the starting node's distance to 0 and all other nodes' distances to infinity.
     - A node must only appear in visitation_order if it is reachable from the starting node.
     - Never visit a node whose tentative distance is infinity.
+    - Only update a neighbour's tentative distance if the newly calculated distance is strictly smaller than its current tentative distance.
 
 
     Example 1:
