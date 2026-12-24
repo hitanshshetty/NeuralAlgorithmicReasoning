@@ -42,6 +42,8 @@ for i in range(1):
 
     G, start, nodes = graph_generator.generate(connectivity, density)
 
+    print(G.edges(data=True))
+
     prompt = prompt_builder.prompt_to_zero_shot(G, start)
     response = dijkstra_model_interface.io(prompt)
 
