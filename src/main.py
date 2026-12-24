@@ -27,7 +27,7 @@ for i in range(100):
     density = 'medium'
 
 
-    if i<40:
+    if i<75:
         connectivity = True
     else:
         connectivity = False
