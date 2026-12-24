@@ -34,6 +34,9 @@ def prompt_to_zero_shot(G, start):
     - At each step, select the unvisited reachable node with the smallest tentative distance.
     - Update the tentative distances of its unvisited neighbours.
     - Stop when no unvisited reachable nodes remain.
+    - Initialize the starting node's distance to 0 and all other nodes' distances to infinity.
+    - A node must only appear in visitation_order if it is reachable from the starting node.
+    - Never visit a node whose tentative distance is infinity.
     """
 
     prompt += f"\nYou are given an undirected non-negative weighted graph: \n{edge_in_text(G)} \nStart: {start}"
@@ -65,6 +68,9 @@ def prompt_to_few_shot(G, start):
     - At each step, select the unvisited reachable node with the smallest tentative distance.
     - Update the tentative distances of its unvisited neighbours.
     - Stop when no unvisited reachable nodes remain.
+    - Initialize the starting node's distance to 0 and all other nodes' distances to infinity.
+    - A node must only appear in visitation_order if it is reachable from the starting node.
+    - Never visit a node whose tentative distance is infinity.
 
 
     Example 1:
