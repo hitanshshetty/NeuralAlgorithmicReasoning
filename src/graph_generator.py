@@ -5,15 +5,9 @@ import string
 
 
 def generate(_connected, _density):
-    n = random.randint(5,16)
-    nodes = []
-    for i in range(n):
-        c=1
-        while c==1:
-            letter = random.choice(string.ascii_letters).capitalize()
-            if letter not in nodes:
-                nodes.append(letter)
-                c=0
+    n = random.randint(5,9)
+
+    nodes = [f"N{i}" for i in range(n)]
 
     G=nx.Graph()
     G.add_nodes_from(nodes)
