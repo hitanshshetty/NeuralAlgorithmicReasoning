@@ -22,7 +22,7 @@ with open("results.csv", "w", newline="") as file:
         "overall_accuracy"
     ])
 
-for i in range(10):
+for i in range(100):
     connectivity = True
     density = 'low'
 
@@ -41,8 +41,6 @@ for i in range(10):
 
 
     G, start, nodes = graph_generator.generate(connectivity, density)
-
-    print(G.edges(data=True))
 
     prompt = prompt_builder.prompt_to_zero_shot(G, start)
     response = dijkstra_model_interface.io(prompt)
