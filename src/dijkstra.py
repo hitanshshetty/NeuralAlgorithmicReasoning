@@ -5,8 +5,6 @@ import numpy as np
 
 
 
-
-
 def do_dijkstra(G, start, total_nodes):
     distances = {node: float('inf') for node in G.nodes}
     distances[start] = 0
@@ -15,6 +13,7 @@ def do_dijkstra(G, start, total_nodes):
     unvisited = [x for x in total_nodes if x not in visited]
 
     predecessor = {node: None for node in G.nodes()}
+    visitation_path = [start]
 
     #functions
     def identify_neighbours(current_node):
@@ -59,12 +58,13 @@ def do_dijkstra(G, start, total_nodes):
                     next_node_weight = _dict[neighbour]
                     next_node = neighbour
                 elif (_dict[neighbour])==next_node_weight:
-                    if next_node is None or int(neighbour[1:]) < int(next_node[1:]):
+                    if next_node is None or neighbour < next_node:
                         next_node_weight = _dict[neighbour]
                         next_node = neighbour
                     else:
                         pass
 
+        visitation_path.append(next_node)
         return next_node
 
     def path_reconstruction(start,end):
@@ -96,8 +96,4 @@ def do_dijkstra(G, start, total_nodes):
             end = current_node_loop
 
 
-    networkx_reference=nx.single_source_dijkstra_path_length(G, source=start, weight = 'weight')
-    testing1 = networkx_reference==distances
-    testing2 = ((nx.single_source_dijkstra(G, source=start, target=end, weight="weight"))[1]) == path_reconstruction(start, end)
-
-    return distances, path_reconstruction(start, end)
+    return visitation_path, distances, path_reconstruction(start, end)
