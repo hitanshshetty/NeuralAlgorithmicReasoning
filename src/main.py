@@ -22,7 +22,7 @@ with open("results.csv", "w", newline="") as file:
         "overall_accuracy"
     ])
 
-for i in range(1):
+for i in range(10):
     connectivity = True
     density = 'low'
 
