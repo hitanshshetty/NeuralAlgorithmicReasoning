@@ -47,4 +47,4 @@ def io(prompt):
       skip_special_tokens=True
   )
 
-return response
+  return response
