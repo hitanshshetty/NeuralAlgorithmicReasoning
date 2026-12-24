@@ -23,8 +23,24 @@ with open("results.csv", "w", newline="") as file:
     ])
 
 for i in range(100):
+    connectivity = True
+    density = 'low'
 
-    G, start, nodes = graph_generator.generate()
+
+    if i<75:
+        connectivity = True
+    else:
+        connectivity = False
+
+    if i%3==0:
+        density = 'low'
+    if i%3==1:
+        density = 'medium'
+    if i%3==2:
+        density = 'high'
+
+
+    G, start, nodes = graph_generator.generate(connectivity, density)
 
     prompt = prompt_builder.prompt_to_zero_shot(G, start)
     response = dijkstra_model_interface.io(prompt)
