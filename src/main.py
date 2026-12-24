@@ -84,7 +84,7 @@ for i in range(100):
             i+1,
             G.number_of_nodes(),
             G.number_of_edges(),
-            "zero_shot",
+            "few_shot",
             valid_json,
             distance_acc,
             path_acc,
