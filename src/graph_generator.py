@@ -4,7 +4,7 @@ import random
 
 
 def generate(_connected, _density):
-    n = random.randint(5,16)
+    n = random.randint(5,9)
 
     nodes = [f"N{i}" for i in range(n)]
 
