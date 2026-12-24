@@ -1,12 +1,19 @@
 import networkx as nx
 import matplotlib.pyplot as plt
 import random
+import string
 
 
 def generate(_connected, _density):
-    n = random.randint(11,15)
-
-    nodes = [f"N{i+1}" for i in range(n)]
+    n = random.randint(5,16)
+    nodes = []
+    for i in range(n):
+        c=1
+        while c==1:
+            letter = random.choice(string.ascii_letters).capitalize()
+            if letter not in nodes:
+                nodes.append(letter)
+                c=0
 
     G=nx.Graph()
     G.add_nodes_from(nodes)
@@ -112,6 +119,6 @@ def generate(_connected, _density):
             idk(three)
             idk(four)
 
-    start='N1'
+    start=nodes[0]
 
     return G,start, nodes
