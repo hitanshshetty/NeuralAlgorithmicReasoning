@@ -45,19 +45,51 @@ for i in range(100):
     prompt = prompt_builder.prompt_to_zero_shot(G, start)
     response = dijkstra_model_interface.io(prompt)
 
-    c=0
-
+    valid_json = 0
+    distance_acc = 0
+    path_acc = 0
+    visit_acc = 0
+    overall_acc = 0
+    
     try:
         data = response_parser.format_output(response)
-    except(ValueError, json.JSONDecodeError):
-        c=1    
+        valid_json = 1
+    
+        try:
+            distance_acc = evaluation.distance_accuracy(G, data, start)
+        except ValueError:
+            pass
+    
+        try:
+            path_acc = evaluation.final_path_accuracy(G, data, start)
+        except ValueError:
+            pass
+    
+        try:
+            visit_acc = evaluation.visitation_order_accuracy(G, data, start)
+        except ValueError:
+            pass
+    
+        try:
+            overall_acc = evaluation.overall_accuracy(G, data, start)
+        except ValueError:
+            pass
+    
+    except (ValueError, json.JSONDecodeError):
+        pass  
 
     with open("results.csv", "a", newline="") as file:
         writer = csv.writer(file)
-
-        if c==0:
-            writer.writerow([i+1, len(list(G.nodes)), G.number_of_edges(), "zero_shot", 1, evaluation.distance_accuracy(G, data, start), evaluation.final_path_accuracy(G, data, start), evaluation.visitation_order_accuracy(G, data, start), evaluation.overall_accuracy(G, data, start)])
-        else:
-            writer.writerow([i+1, len(list(G.nodes)), G.number_of_edges(), "zero_shot", 0, 0, 0, 0, 0])
+        writer.writerow([
+            i+1,
+            G.number_of_nodes(),
+            G.number_of_edges(),
+            "zero_shot",
+            valid_json,
+            distance_acc,
+            path_acc,
+            visit_acc,
+            overall_acc
+        ])
 
     print(f"Completed test {i+1}/100")
