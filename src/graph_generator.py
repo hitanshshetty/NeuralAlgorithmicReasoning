@@ -6,7 +6,7 @@ import random
 def generate(_connected, _density):
     n = random.randint(5,9)
 
-    nodes = [f"N{i}" for i in range(n)]
+    nodes = [f"N{i+1}" for i in range(n)]
 
     G=nx.Graph()
     G.add_nodes_from(nodes)
@@ -112,6 +112,6 @@ def generate(_connected, _density):
             idk(three)
             idk(four)
 
-    start='N0'
+    start='N1'
 
     return G,start, nodes
