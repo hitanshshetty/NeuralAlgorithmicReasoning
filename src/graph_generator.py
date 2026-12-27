@@ -5,9 +5,9 @@ import string
 
 
 def generate(_connected, _density):
-    n = random.randint(5,9)
+    n = random.randint(5,16)
 
-    nodes = [f"N{i}" for i in range(n)]
+    nodes = [f"N{i+1}" for i in range(n)]
 
     G=nx.Graph()
     G.add_nodes_from(nodes)
