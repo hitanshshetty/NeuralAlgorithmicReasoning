@@ -1,11 +1,11 @@
 import networkx as nx
 import matplotlib.pyplot as plt
 import numpy as np
+import json
 
 
 
-
-def do_dijkstra(G, start, total_nodes):
+def do_dijkstra_main(G, start, total_nodes):
     distances = {node: float('inf') for node in G.nodes}
     distances[start] = 0
 
@@ -38,7 +38,7 @@ def do_dijkstra(G, start, total_nodes):
             if neighbour in visited:
                 pass
             else:
-                if (_dict[neighbour]+distances[current_node])<=distances[neighbour]:
+                if (_dict[neighbour]+distances[current_node])<distances[neighbour]:
                     distances[neighbour] = _dict[neighbour] + distances[current_node]
                     predecessor[neighbour] = current_node
 
@@ -97,3 +97,12 @@ def do_dijkstra(G, start, total_nodes):
 
 
     return visitation_path, distances, path_reconstruction(start, end)
+
+def to_json_safe(distances):
+    """Turn float inf into the string "inf" (what the prompt asks for)."""
+    return {node: ("inf" if d == float("inf") else d) for node, d in distances.items()}
+
+
+def do_dijkstra(G, start, total_nodes):
+    visitation, distances, path = do_dijkstra_main(G, start, total_nodes)
+    return visitation, to_json_safe(distances), path
