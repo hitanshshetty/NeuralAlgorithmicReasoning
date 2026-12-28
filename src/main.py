@@ -26,6 +26,13 @@ for i in range(100):
     connectivity = True
     density = 'medium'
 
+    if i%3==0:
+        density = 'low'
+    if i%3==1:
+        density = 'medium'
+    if i%3==2:
+        density = 'high'
+
 
     if i<75:
         connectivity = True
